@@ -1,151 +1,547 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Savoria Digital Jar</title>
-  
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
-  
-  <!-- Custom CSS -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savoria — Hal Kecil yang Layak Disimpan</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'butter-cream': '#F6E8B8',
+            'dusty-rose': '#E9B9BE',
+            'sage-green': '#B8CBB5',
+            'soft-peach': '#F2C6A8',
+            'lavender': '#D5C9E8',
+            'powder-blue': '#C5D9E8',
+            'warm-ivory': '#FBF8F1',
+            'deep-warm-brown': '#443C36',
+            'note-ivory': '#FBF8F1',
+            'note-rose': '#F5DFE1',
+            'note-sage': '#E4EFE2',
+            'note-caramel': '#F8E7DA',
+            'light-primary': '#425747',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#B8CBB5',
+            'light-on-primary-container': '#213527',
+            'light-secondary': '#845055',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#E9B9BE',
+            'light-on-secondary-container': '#443C36',
+            'light-tertiary': '#7A4D2B',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#F2C6A8',
+            'light-on-tertiary-container': '#443C36',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#FBF8F1',
+            'light-on-background': '#443C36',
+            'light-surface': '#FBF8F1',
+            'light-surface-dim': '#E5DDD0',
+            'light-surface-bright': '#FBF8F1',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F7F1E5',
+            'light-surface-container': '#F1E8D8',
+            'light-surface-container-high': '#EAE0CE',
+            'light-surface-container-highest': '#E3D7C3',
+            'light-on-surface': '#443C36',
+            'light-surface-variant': '#E3ECE1',
+            'light-on-surface-variant': '#63574F',
+            'light-outline': '#7D7066',
+            'light-outline-variant': '#D9CFC3',
+            'light-inverse-surface': '#443C36',
+            'light-inverse-on-surface': '#FBF8F1',
+            'light-inverse-primary': '#B8CBB5',
+            'light-shadow': '#443C36',
+            'light-scrim': '#443C36',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '12px',
+            'md': '16px',
+            'lg': '20px',
+            'xl': '28px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '48px',
+            'page-margin': '24px',
+          },
+          fontFamily: {
+            'display': ['"Newsreader"', 'Georgia', 'serif'],
+            'headline': ['"Newsreader"', 'Georgia', 'serif'],
+            'title': ['"Lato"', 'sans-serif'],
+            'body': ['"Lato"', 'sans-serif'],
+            'label': ['"Lato"', 'sans-serif'],
+            'mono': ['"Red Hat Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '500' }],
+            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+            'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.3px', fontWeight: '500' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+            'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '500' }],
+            'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+            'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '280ms',
+            'surface-exit': '180ms',
+            'note-drop': '650ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+            'note-drop': 'cubic-bezier(0.22, 1, 0.36, 1)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Red+Hat+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
-  
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body>
+<body class="bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden selection:bg-light-secondary-container selection:text-light-on-secondary-container">
 
-  <!-- Random Wish Modal -->
-  <div id="wishModal" class="modal hidden">
-    <div class="modal-overlay" onclick="closeModal()"></div>
-    <div class="modal-content">
-      <button onclick="closeModal()" class="btn-close">
-        <i data-lucide="x"></i>
-      </button>
-      
-      <div class="modal-icon">
-        <i data-lucide="sparkles"></i>
-      </div>
-      
-      <p id="modalWishDate" class="modal-date">
-        12 AUG 2024
-      </p>
-      
-      <div id="modalWishList">
-        <!-- populated by js -->
-      </div>
+  <div class="min-h-screen paper-texture flex flex-col">
+
+    <!-- Quiet Toast Notification -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-surface-enter ease-surface-enter rounded-full bg-light-inverse-surface text-light-inverse-on-surface px-5 py-2.5 shadow-lg flex items-center gap-2 w-max max-w-[calc(100vw-2rem)]">
+      <span id="toastIcon" class="material-symbols-outlined text-body-lg text-light-inverse-primary shrink-0" aria-hidden="true">check_circle</span>
+      <span id="toastMessage" class="font-label text-label-lg whitespace-nowrap">Dilipat dan disimpan ke toplesmu</span>
     </div>
-  </div>
 
-  <!-- History Modal -->
-  <div id="historyModal" class="modal hidden">
-    <div class="modal-overlay" onclick="closeHistoryModal()"></div>
-    <div class="modal-content history-modal-content">
-      <button onclick="closeHistoryModal()" class="btn-close">
-        <i data-lucide="x"></i>
-      </button>
-      
-      <div class="modal-icon">
-        <i data-lucide="history"></i>
-      </div>
-      
-      <h2 class="history-title serif-text">Jejak Kenangan</h2>
-      
-      <div id="historyList" class="history-list">
-        <!-- populated by js -->
-      </div>
-    </div>
-  </div>
+    <!-- 1. MINIMAL EDITORIAL HEADER -->
+    <header class="w-full border-b border-light-outline-variant/60 bg-light-surface/85 backdrop-blur-md sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-page-margin py-4 flex items-center justify-between gap-2">
+        <!-- Left: Savoria Wordmark -->
+        <a href="#journal" onclick="scrollToSection('journal'); return false;" class="flex items-baseline gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm px-1 shrink-0">
+          <span class="font-headline text-headline-md text-light-on-surface tracking-tight">Savoria</span>
+          <span class="hidden sm:inline-block font-headline italic text-body-sm text-light-on-surface-variant">Hal Kecil yang Layak Disimpan</span>
+        </a>
 
-  <div class="container">
-    
-    <!-- 1. HEADER -->
-    <header>
-      <div class="header-title">
-        <h1>Halo, Naufal <span>✨</span></h1>
-        <p>Apa yang kamu syukuri hari ini?</p>
-      </div>
-      <div class="date-badge">
-        <span id="currentDate"></span>
+        <!-- Right: Navigation + Date + Settings -->
+        <div class="flex items-center gap-2 sm:gap-5 min-w-0">
+          <nav aria-label="Navigasi utama" class="flex items-center gap-1 sm:gap-2">
+            <button type="button" onclick="scrollToSection('journal')" class="rounded-full px-2.5 sm:px-3.5 py-1.5 font-label text-label-lg whitespace-nowrap bg-sage-green/45 text-deep-warm-brown transition-colors duration-state-change ease-state-change hover:bg-sage-green/65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span>Jurnal Saya</span>
+            </button>
+            <button type="button" onclick="openArchiveDrawer()" class="inline-flex items-center gap-1.5 rounded-full px-2.5 sm:px-3.5 py-1.5 font-label text-label-lg whitespace-nowrap text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-dusty-rose/30 hover:text-deep-warm-brown focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span>Arsip</span>
+              <span id="navMemoryBadge" class="font-mono text-mono-sm tabular-nums rounded-full bg-dusty-rose/40 px-2 py-0.5 text-deep-warm-brown">0</span>
+            </button>
+          </nav>
+
+          <div class="hidden md:flex items-center gap-2 pl-4 border-l border-light-outline-variant">
+            <span class="material-symbols-outlined text-body-lg text-light-tertiary" aria-hidden="true">calendar_today</span>
+            <span id="headerDate" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"></span>
+          </div>
+
+          <button type="button" onclick="openSettingsModal()" aria-label="Pengaturan jurnal" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant transition-colors duration-state-change ease-state-change hover:bg-soft-peach/35 hover:text-deep-warm-brown focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tune</span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <!-- 2. MAIN CONTENT -->
-    <main>
-      
-      <!-- LEFT COLUMN: Input Form -->
-      <section class="form-section">
-        <!-- decorative blur behind form -->
-        <div class="form-blur-bg"></div>
+    <!-- MAIN CONTENT -->
+    <main id="journal" class="flex-1 w-full max-w-6xl mx-auto px-page-margin py-8 md:py-12 flex flex-col gap-12">
 
-        <div id="formContainer" class="form-container">
-          
-          <!-- Input 1 -->
-          <div class="input-group">
-            <span class="input-number">01</span>
-            <input id="wish1" type="text" class="glass-input" placeholder="Kopi pagi ini terasa sangat enak..." oninput="checkFormValidity()">
+      <!-- 2. HERO SECTION -->
+      <section aria-label="Sambutan" class="relative rounded-xl bg-gradient-to-br from-butter-cream/35 via-warm-ivory to-soft-peach/35 border border-light-outline-variant/80 p-6 sm:p-10 overflow-hidden shadow-sm">
+        <!-- Pastel ambient gradient orbs -->
+        <div aria-hidden="true" class="absolute -top-20 -right-16 w-72 h-72 rounded-full bg-dusty-rose/35 blur-3xl pointer-events-none"></div>
+        <div aria-hidden="true" class="absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-soft-peach/35 blur-3xl pointer-events-none"></div>
+        <div aria-hidden="true" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-56 rounded-full bg-butter-cream/35 blur-3xl pointer-events-none"></div>
+
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-4">
+            <div class="inline-flex items-center gap-2 self-start rounded-full bg-light-surface-container-lowest/90 border border-dusty-rose/60 px-3.5 py-1 shadow-sm">
+              <span class="material-symbols-outlined text-body-md text-light-secondary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">spark</span>
+              <span id="heroGreetingTag" class="font-mono text-mono-sm text-deep-warm-brown uppercase">Jurnal Syukur Naufal</span>
+            </div>
+
+            <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+              Hal kecil, syukur yang besar.
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+              Toples kaca sederhana untuk menyimpan momen-momen hangat setiap hari—kopi pagi yang pas, kebaikan tak terduga, dan jeda singkat yang menenangkan.
+            </p>
+
+            <div class="pt-2 flex flex-wrap items-center gap-4">
+              <div class="inline-flex items-center gap-2.5 rounded-full bg-butter-cream/65 border border-light-outline-variant px-4 py-2 shadow-sm">
+                <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">inventory_2</span>
+                <span class="font-label text-label-lg text-deep-warm-brown tabular-nums">
+                  <span id="heroMemoryCount">0</span> kenangan tersimpan
+                </span>
+              </div>
+              <span class="font-headline italic text-body-md text-light-on-surface-variant">
+                “Setiap hari biasa selalu menyimpan hal baik.”
+              </span>
+            </div>
           </div>
-          
-          <!-- Input 2 -->
-          <div class="input-group">
-            <span class="input-number">02</span>
-            <input id="wish2" type="text" class="glass-input" placeholder="Kerjaan selesai lebih awal..." oninput="checkFormValidity()">
+
+          <!-- Hero Illustrated Glass Jar Centerpiece Preview -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center">
+            <div class="relative flex flex-col items-center">
+              <svg aria-hidden="true" class="absolute -top-2 -left-6 w-5 h-5 text-light-secondary opacity-80" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L13.8 8.2L20 10L13.8 11.8L12 18L10.2 11.8L4 10L10.2 8.2L12 2Z"></path>
+              </svg>
+              <svg aria-hidden="true" class="absolute top-12 -right-7 w-4 h-4 text-light-tertiary opacity-80" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L13.8 8.2L20 10L13.8 11.8L12 18L10.2 11.8L4 10L10.2 8.2L12 2Z"></path>
+              </svg>
+              <svg aria-hidden="true" class="absolute bottom-8 -left-8 w-3.5 h-3.5 text-light-primary opacity-75" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L13.8 8.2L20 10L13.8 11.8L12 18L10.2 11.8L4 10L10.2 8.2L12 2Z"></path>
+              </svg>
+
+              <svg class="w-44 h-52 drop-shadow-sm" viewBox="0 0 200 240" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="heroCork" x1="65" y1="10" x2="135" y2="10" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#8E6035"></stop>
+                    <stop offset="45%" stop-color="#C89B6E"></stop>
+                    <stop offset="100%" stop-color="#734820"></stop>
+                  </linearGradient>
+                  <linearGradient id="heroGlass" x1="30" y1="55" x2="170" y2="225" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"></stop>
+                    <stop offset="50%" stop-color="#FBF8F1" stop-opacity="0.32"></stop>
+                    <stop offset="100%" stop-color="#C5D9E8" stop-opacity="0.35"></stop>
+                  </linearGradient>
+                </defs>
+                <!-- Cork -->
+                <path d="M72 18 C72 12 77 10 84 10 L116 10 C123 10 128 12 128 18 L125 36 C124 39 121 40 118 40 L82 40 C79 40 76 39 75 36 Z" fill="url(#heroCork)"></path>
+                <!-- Glass Body -->
+                <path d="M68 42 C68 38 72 36 77 36 L123 36 C128 36 132 38 132 42 L132 54 C132 62 172 68 172 104 L172 192 C172 214 156 226 134 226 L66 226 C44 226 28 214 28 192 L28 104 C28 68 68 62 68 54 Z" fill="url(#heroGlass)" stroke="#7D7066" stroke-opacity="0.35" stroke-width="1.5"></path>
+                <!-- Folded Pastel Paper Notes Inside Hero Jar -->
+                <rect x="44" y="176" width="46" height="22" rx="4" transform="rotate(-11 44 176)" fill="#E9B9BE" stroke="#443C36" stroke-opacity="0.16" stroke-width="0.9"></rect>
+                <rect x="92" y="180" width="46" height="22" rx="4" transform="rotate(8 92 180)" fill="#F6E8B8" stroke="#443C36" stroke-opacity="0.16" stroke-width="0.9"></rect>
+                <rect x="64" y="154" width="48" height="22" rx="4" transform="rotate(4 64 154)" fill="#B8CBB5" stroke="#443C36" stroke-opacity="0.16" stroke-width="0.9"></rect>
+                <rect x="108" y="150" width="44" height="21" rx="4" transform="rotate(-13 108 150)" fill="#D5C9E8" stroke="#443C36" stroke-opacity="0.16" stroke-width="0.9"></rect>
+                <rect x="46" y="132" width="44" height="20" rx="4" transform="rotate(12 46 132)" fill="#F2C6A8" stroke="#443C36" stroke-opacity="0.16" stroke-width="0.9"></rect>
+                <rect x="90" y="126" width="42" height="20" rx="4" transform="rotate(-7 90 126)" fill="#C5D9E8" stroke="#443C36" stroke-opacity="0.16" stroke-width="0.9"></rect>
+                <!-- Specular Glass Highlights -->
+                <path d="M44 96 C40 112 40 162 45 194" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="5" stroke-linecap="round"></path>
+                <path d="M158 106 C161 124 161 164 157 188" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"></path>
+                <!-- Hemp Twine & Pastel Kraft Tag -->
+                <path d="M68 57 C88 62 112 62 132 57" stroke="#8E6035" stroke-width="2" stroke-linecap="round"></path>
+                <g transform="translate(130, 62) rotate(8)">
+                  <rect x="0" y="0" width="38" height="22" rx="4" fill="#F2C6A8" stroke="#7A4D2B" stroke-opacity="0.45"></rect>
+                  <text x="19" y="14" text-anchor="middle" fill="#443C36" font-family="Red Hat Mono, monospace" font-size="9" font-weight="500">SAVED</text>
+                </g>
+              </svg>
+              <div class="w-36 h-3 rounded-full bg-light-on-surface/10 blur-sm -mt-2"></div>
+            </div>
           </div>
-          
-          <!-- Input 3 -->
-          <div class="input-group">
-            <span class="input-number">03</span>
-            <input id="wish3" type="text" class="glass-input" placeholder="Cuaca hari ini cerah..." oninput="checkFormValidity()">
-          </div>
-          
-          <button onclick="handleSave()" id="saveBtn" disabled class="btn-submit">
-            <span>Simpan ke Toples</span>
-            <i data-lucide="inbox"></i>
-          </button>
-          
         </div>
       </section>
 
-      <!-- RIGHT COLUMN: Jar Visual & Interaction -->
-      <section class="jar-section">
-        
-        <!-- Jar Visual -->
-        <div class="animate-float">
-          <div class="jar-wrapper" id="jarWrapper">
-            
-            <!-- Lid -->
-            <div id="jarLid" class="jar-lid"></div>
-            
-            <!-- Jar Body -->
-            <div class="jar-body">
-              <div class="glass-highlight"></div>
-              <!-- Visual Papers inside Jar -->
-              <div id="jarContainer" class="jar-container">
-                <!-- Dynamically filled by JS -->
+      <!-- 3. WORKSPACE: DAILY GRATITUDE COMPOSER + GRATITUDE JAR SECTION -->
+      <section aria-label="Lembar Jurnal dan Toples Syukur" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- LEFT: DAILY GRATITUDE COMPOSER (7 columns) -->
+        <div class="lg:col-span-7 flex flex-col gap-5">
+          <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 sm:p-8 shadow-sm flex flex-col gap-6 relative">
+            <!-- Pastel Washi Tape Scrapbook Details -->
+            <div aria-hidden="true" class="absolute -top-2.5 left-10 w-20 h-5 rounded-sm bg-dusty-rose/65 border border-light-secondary/25 -rotate-2"></div>
+            <div aria-hidden="true" class="absolute -top-2 right-12 w-14 h-4 rounded-sm bg-sage-green/65 border border-light-primary/20 rotate-3"></div>
+
+            <!-- Date Indicator & Daily Reflection Prompt -->
+            <header class="flex flex-col gap-3 rounded-md bg-gradient-to-r from-dusty-rose/20 via-soft-peach/15 to-butter-cream/25 border border-light-outline-variant/50 p-4 sm:p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span id="composerDate" class="font-mono text-mono-sm text-light-secondary uppercase tracking-wider"></span>
+                <button type="button" onclick="cyclePrompt()" class="inline-flex items-center gap-1.5 rounded-full bg-light-surface-container-lowest/90 border border-light-outline-variant/70 px-3 py-1 font-label text-label-sm text-deep-warm-brown hover:bg-soft-peach/45 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                  <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">autorenew</span>
+                  <span>Ganti ide</span>
+                </button>
+              </div>
+
+              <h2 class="font-headline text-headline-md text-light-on-surface">
+                Lembar Syukur Hari Ini
+              </h2>
+              <p id="dailyPromptText" class="font-headline italic text-body-lg text-light-on-surface-variant text-pretty">
+                “Momen kecil apa hari ini yang membuatmu tersenyum atau merasa sedikit lebih lega?”
+              </p>
+            </header>
+
+            <!-- Paper-like Gratitude Entries -->
+            <div id="composerEntries" class="flex flex-col gap-4 stationery-lines py-1">
+              <div class="composer-row flex items-center gap-3">
+                <span class="font-mono text-mono-sm text-deep-warm-brown tabular-nums w-7 h-7 rounded-full bg-dusty-rose/35 flex items-center justify-center shrink-0">01</span>
+                <input type="text" aria-label="Catatan syukur 1" placeholder="Kopi atau teh hangat di pagi hari saat suasana masih tenang..." oninput="updateSaveButtonState()" class="gratitude-input w-full bg-transparent border-0 border-b border-light-outline-variant/70 px-0 py-2.5 font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant/55 focus:border-light-primary focus:ring-0 transition-colors duration-state-change">
+              </div>
+
+              <div class="composer-row flex items-center gap-3">
+                <span class="font-mono text-mono-sm text-deep-warm-brown tabular-nums w-7 h-7 rounded-full bg-soft-peach/40 flex items-center justify-center shrink-0">02</span>
+                <input type="text" aria-label="Catatan syukur 2" placeholder="Pesan singkat yang ramah atau pekerjaan yang selesai lebih awal..." oninput="updateSaveButtonState()" class="gratitude-input w-full bg-transparent border-0 border-b border-light-outline-variant/70 px-0 py-2.5 font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant/55 focus:border-light-primary focus:ring-0 transition-colors duration-state-change">
+              </div>
+
+              <div class="composer-row flex items-center gap-3">
+                <span class="font-mono text-mono-sm text-deep-warm-brown tabular-nums w-7 h-7 rounded-full bg-sage-green/45 flex items-center justify-center shrink-0">03</span>
+                <input type="text" aria-label="Catatan syukur 3" placeholder="Hal sederhana yang sempat kamu nikmati hari ini..." oninput="updateSaveButtonState()" class="gratitude-input w-full bg-transparent border-0 border-b border-light-outline-variant/70 px-0 py-2.5 font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant/55 focus:border-light-primary focus:ring-0 transition-colors duration-state-change">
               </div>
             </div>
-            
-          </div>
+
+            <!-- Composer Footer Actions -->
+            <footer class="pt-4 border-t border-light-outline-variant/70 flex flex-wrap items-center justify-between gap-4">
+              <button type="button" onclick="addComposerLine()" class="inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-label text-label-lg text-light-on-surface-variant hover:bg-soft-peach/30 hover:text-deep-warm-brown transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">add</span>
+                <span>Tambah baris</span>
+              </button>
+
+              <button id="saveToJarBtn" type="button" disabled onclick="saveNotesToJar()" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-primary text-light-on-primary px-6 py-3 font-label text-label-lg shadow-sm transition-all duration-state-change ease-state-change enabled:hover:bg-light-primary-container enabled:hover:text-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 enabled:active:scale-[0.99] disabled:bg-light-surface-container-high disabled:text-light-on-surface-variant disabled:shadow-none disabled:cursor-not-allowed">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit_note</span>
+                <span>Simpan ke Toples</span>
+              </button>
+            </footer>
+          </article>
         </div>
 
-        <button onclick="pickRandomWish()" class="btn-random">
-          <i data-lucide="shuffle"></i>
-          <span>Buka Toples Secara Acak</span>
-        </button>
+        <!-- RIGHT: GRATITUDE JAR SECTION (5 columns) -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-full rounded-lg bg-gradient-to-b from-powder-blue/30 via-warm-ivory to-lavender/25 border border-light-outline-variant/80 p-6 sm:p-8 flex flex-col items-center text-center gap-6 relative overflow-hidden shadow-sm">
 
-        <button onclick="openHistoryModal()" class="btn-history">
-          <i data-lucide="history"></i>
-          <span>Lihat Semua Kenangan</span>
-        </button>
-        
+            <div class="flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-light-secondary uppercase">Kenangan Virtualmu</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Toples Syukur</h2>
+            </div>
+
+            <!-- Interactive Glass Jar Stage -->
+            <div class="relative flex flex-col items-center justify-center py-2">
+              <!-- Falling Paper Note Animation Layer -->
+              <div id="fallingNoteLayer" class="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 z-20"></div>
+
+              <div id="mainJarButton" role="button" tabindex="0" onclick="pickRandomMemory()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pickRandomMemory();}" aria-label="Buka toples syukur dan ambil satu kenangan acak" class="jar-interactive relative w-64 h-80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-xl">
+                <!-- SVG Back Glass & Cork -->
+                <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 260 340" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="corkMainGrad" x1="86" y1="0" x2="174" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#8E6035"></stop>
+                      <stop offset="35%" stop-color="#CCA074"></stop>
+                      <stop offset="70%" stop-color="#B08052"></stop>
+                      <stop offset="100%" stop-color="#734820"></stop>
+                    </linearGradient>
+                    <linearGradient id="glassMainBack" x1="34" y1="80" x2="226" y2="322" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"></stop>
+                      <stop offset="50%" stop-color="#FBF8F1" stop-opacity="0.34"></stop>
+                      <stop offset="100%" stop-color="#C5D9E8" stop-opacity="0.32"></stop>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Cork Stopper Group -->
+                  <g id="jarLidGroup" class="jar-lid-group">
+                    <path d="M94 44 L166 44 L162 66 C161 69 158 70 154 70 L106 70 C102 70 99 69 98 66 Z" fill="#8E6035" opacity="0.9"></path>
+                    <path d="M87 22 C87 14 93 11 103 11 L157 11 C167 11 173 14 173 22 L169 44 C168.5 47 165.5 49 161 49 L99 49 C94.5 49 91.5 47 91 44 Z" fill="url(#corkMainGrad)"></path>
+                    <path d="M96 16 L164 16" stroke="#FFE7D5" stroke-opacity="0.6" stroke-width="1.5" stroke-linecap="round"></path>
+                  </g>
+
+                  <!-- Main Glass Body Back -->
+                  <path d="M84 54 C84 50 88 48 94 48 L166 48 C172 48 176 50 176 54 L176 66 C176 70 173 73 170 75 L170 86 C170 97 226 104 226 148 L226 274 C226 306 204 322 174 322 L86 322 C56 322 34 306 34 274 L34 148 C34 104 90 97 90 86 L90 75 C87 73 84 70 84 66 Z" fill="url(#glassMainBack)"></path>
+                </svg>
+
+                <!-- Dynamic Folded Paper Notes Inside the Jar -->
+                <div id="jarNotesContainer" class="absolute inset-x-10 bottom-7 top-28 flex flex-wrap-reverse content-start justify-center gap-1.5 overflow-hidden px-2 pointer-events-none">
+                  <!-- Populated dynamically by JS -->
+                </div>
+
+                <!-- Warm Empty State Inside Jar -->
+                <div id="jarEmptyState" class="hidden absolute inset-x-10 bottom-12 top-32 flex flex-col items-center justify-center text-center px-3 pointer-events-none">
+                  <span class="material-symbols-outlined text-headline-md text-light-secondary/80 mb-1" aria-hidden="true">eco</span>
+                  <p class="font-headline italic text-body-sm text-light-on-surface-variant">
+                    Toplesmu siap menyimpan kenangan kecil pertamanya.
+                  </p>
+                </div>
+
+                <!-- SVG Front Glass Specular & Hemp Twine -->
+                <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 260 340" fill="none" aria-hidden="true">
+                  <path d="M84 54 C84 50 88 48 94 48 L166 48 C172 48 176 50 176 54 L176 66 C176 70 173 73 170 75 L170 86 C170 97 226 104 226 148 L226 274 C226 306 204 322 174 322 L86 322 C56 322 34 306 34 274 L34 148 C34 104 90 97 90 86 L90 75 C87 73 84 70 84 66 Z" stroke="#7D7066" stroke-opacity="0.32" stroke-width="1.5"></path>
+                  <path d="M55 130 C49 144 47 166 47 205 C47 242 49 266 56 284" stroke="#FFFFFF" stroke-opacity="0.74" stroke-width="6.5" stroke-linecap="round"></path>
+                  <path d="M210 144 C214 162 214 218 210 264" stroke="#FFFFFF" stroke-opacity="0.54" stroke-width="2" stroke-linecap="round"></path>
+                  <!-- Hemp Twine -->
+                  <path d="M89 77 C112 82 148 82 171 77" stroke="#8E6035" stroke-width="2.2" stroke-linecap="round"></path>
+                  <path d="M89 81 C112 86 148 86 171 81" stroke="#B08052" stroke-width="1.6" stroke-linecap="round"></path>
+                </svg>
+
+                <!-- Hanging Butter-Cream Tag -->
+                <div class="absolute top-20 right-0 sm:-right-2 rotate-6 rounded-sm bg-butter-cream border border-light-tertiary/35 px-2.5 py-1 shadow-sm pointer-events-none">
+                  <span id="jarTagCount" class="font-mono text-mono-sm text-deep-warm-brown tabular-nums">0 catatan</span>
+                </div>
+              </div>
+
+              <!-- Grounded Shelf Shadow -->
+              <div class="w-44 h-3 rounded-full bg-light-on-surface/10 blur-sm -mt-3"></div>
+            </div>
+
+            <!-- Jar Actions & Subtle Count -->
+            <div class="flex flex-col items-center gap-3 w-full">
+              <button type="button" onclick="pickRandomMemory()" class="inline-flex items-center justify-center gap-2 rounded-full bg-light-surface-container-lowest border border-dusty-rose/60 text-deep-warm-brown px-6 py-3 font-label text-label-lg shadow-sm transition-all duration-state-change ease-state-change hover:bg-soft-peach/35 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">auto_awesome</span>
+                <span>Ambil Kenangan Acak</span>
+              </button>
+
+              <p id="jarSubtleCount" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                Memuat catatan dari toples...
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
-      
+
+      <!-- 4. RECENT MEMORIES SECTION -->
+      <section aria-label="Kenangan Terbaru" class="flex flex-col gap-6 pt-4 border-t border-light-outline-variant/60">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-mono-sm text-light-secondary uppercase">Kumpulan Catatan</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">
+              Kenangan Terbaru
+            </h2>
+          </div>
+
+          <button type="button" onclick="openArchiveDrawer()" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm px-1">
+            <span>Lihat semua arsip</span>
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+
+        <!-- Editorial Pastel Keepsake Cards Grid -->
+        <div id="recentMemoriesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+
     </main>
+
+    <!-- SUBTLE EDITORIAL FOOTER -->
+    <footer class="w-full border-t border-light-outline-variant/60 bg-light-surface-container-low/50 mt-auto">
+      <div class="max-w-6xl mx-auto px-page-margin py-6 flex flex-wrap items-center justify-between gap-4">
+        <p class="font-headline italic text-body-md text-light-on-surface-variant">
+          Savoria · Ruang tenang untuk hal-hal yang layak diingat
+        </p>
+        <span id="footerCountText" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+          0 KENANGAN TERSIMPAN
+        </span>
+      </div>
+    </footer>
   </div>
 
-  <!-- External JS -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <!-- RANDOM MEMORY POSTCARD MODAL -->
+  <dialog id="memoryModal" aria-labelledby="memoryModalTitle" aria-describedby="memoryModalMeta memoryModalBody" class="m-auto rounded-xl bg-note-ivory border border-light-outline-variant p-6 sm:p-8 max-w-lg w-[calc(100%-2rem)] shadow-xl backdrop:bg-light-scrim/40 backdrop:backdrop-blur-sm">
+    <header class="flex items-start justify-between gap-4 mb-6">
+      <div>
+        <p id="memoryModalMeta" class="font-mono text-mono-sm text-light-secondary mb-1 tabular-nums">MEMORI #01</p>
+        <h2 id="memoryModalTitle" class="font-headline text-headline-md text-light-on-surface">Momen yang Layak Diingat</h2>
+      </div>
+      <button type="button" onclick="closeMemoryModal()" aria-label="Tutup kartu kenangan" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container transition-colors">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div id="memoryModalBody" class="mb-8 py-5 border-y border-light-outline-variant/60">
+      <p id="memoryModalQuote" class="font-headline italic text-headline-sm text-light-on-surface text-pretty"></p>
+    </div>
+
+    <footer class="flex flex-wrap items-center justify-between gap-3">
+      <button type="button" onclick="pickRandomMemory(true)" class="inline-flex items-center gap-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 font-label text-label-lg text-light-on-surface hover:bg-light-surface-container transition-colors">
+        <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">refresh</span>
+        <span>Ambil Lainnya</span>
+      </button>
+      <button type="button" onclick="closeMemoryModal()" class="inline-flex items-center gap-2 rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-lg hover:bg-light-primary-container hover:text-light-on-primary-container transition-colors">
+        <span>Kembalikan ke Toples</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- ARCHIVE DRAWER MODAL -->
+  <dialog id="archiveDrawer" aria-labelledby="archiveDrawerTitle" class="m-0 ml-auto h-full max-h-none w-full max-w-md bg-light-surface border-l border-light-outline-variant p-0 shadow-2xl backdrop:bg-light-scrim/35 backdrop:backdrop-blur-sm">
+    <div class="flex flex-col h-full">
+      <header class="p-6 border-b border-light-outline-variant flex flex-col gap-4 bg-light-surface-container-low/60">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span class="font-mono text-mono-sm text-light-secondary uppercase">Arsip Pribadi</span>
+            <h2 id="archiveDrawerTitle" class="font-headline text-headline-md text-light-on-surface">Semua Kenangan</h2>
+          </div>
+          <button type="button" onclick="closeArchiveDrawer()" aria-label="Tutup arsip" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <label class="flex flex-col gap-1.5 w-full">
+          <span class="sr-only">Cari kenangan</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+            <input id="archiveSearchInput" type="search" placeholder="Cari kata atau tanggal..." oninput="renderArchiveList()" class="w-full rounded-full bg-light-surface-container-lowest border border-light-outline-variant pl-10 pr-4 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 focus:border-light-primary focus:ring-1 focus:ring-light-primary transition-colors duration-state-change">
+          </div>
+        </label>
+      </header>
+
+      <div id="archiveList" class="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </dialog>
+
+  <!-- SETTINGS MODAL -->
+  <dialog id="settingsModal" aria-labelledby="settingsModalTitle" class="m-auto rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 sm:p-8 max-w-md w-[calc(100%-2rem)] shadow-xl backdrop:bg-light-scrim/40 backdrop:backdrop-blur-sm">
+    <header class="flex items-start justify-between gap-4 mb-5">
+      <div>
+        <span class="font-mono text-mono-sm text-light-tertiary uppercase">Preferensi Jurnal</span>
+        <h2 id="settingsModalTitle" class="font-headline text-headline-md text-light-on-surface">Ruang Kenanganmu</h2>
+      </div>
+      <button type="button" onclick="closeSettingsModal()" aria-label="Tutup pengaturan" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="flex flex-col gap-4 mb-6">
+      <p class="font-body text-body-md text-light-on-surface-variant">
+        Seluruh catatan syukurmu disimpan secara lokal ke file <code class="font-mono text-mono-sm bg-light-surface-container px-1.5 py-0.5 rounded-sm text-deep-warm-brown">database.json</code> melalui server PHP.
+      </p>
+
+      <div class="flex flex-wrap gap-3 pt-2">
+        <button type="button" onclick="exportMemoriesJson()" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest px-4 py-2 font-label text-label-lg text-light-on-surface hover:bg-light-surface-container transition-colors">
+          <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">download</span>
+          <span>Unduh Backup</span>
+        </button>
+
+        <button id="emptyJarBtn" type="button" onclick="clearAllMemories()" class="inline-flex items-center gap-1.5 rounded-full border border-light-outline-variant px-4 py-2 font-label text-label-lg text-light-error hover:bg-light-error-container/40 transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete_outline</span>
+          <span>Kosongkan Toples</span>
+        </button>
+      </div>
+    </div>
+
+    <footer class="flex justify-end pt-4 border-t border-light-outline-variant">
+      <button type="button" onclick="closeSettingsModal()" class="rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-lg hover:bg-light-primary-container hover:text-light-on-primary-container transition-colors">
+        <span>Selesai</span>
+      </button>
+    </footer>
+  </dialog>
+
   <script src="script.js"></script>
 </body>
 </html>
