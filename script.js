@@ -33,8 +33,11 @@ const BADGE_TONES = [
   'bg-butter-cream/55'
 ];
 
+const STORAGE_KEY = 'savoria_memories_v1';
+
 let promptIndex = 0;
 let memories = []; // Matches database.json schema: [{ id, date, wishes: [...] }]
+let storageMode = 'local'; // 'php' when local PHP server is active, 'local' on Vercel/static
 let lastPickedUid = null;
 let toastTimer = null;
 let emptyConfirmTimer = null;
@@ -105,40 +108,93 @@ function showToast(msg, isError = false) {
 }
 
 // ==========================================================================
-// DATA LAYER (PHP api.php + database.json)
+// DATA LAYER (Auto-detect: localStorage on Vercel/static, api.php on local PHP)
 // ==========================================================================
-async function loadMemories() {
+function isLocalDevHost() {
+  const { protocol, hostname } = window.location;
+  if (protocol !== 'http:' && protocol !== 'https:') return false;
+  return (
+    hostname === 'localhost' ||
+    hostname === '127.0.0.1' ||
+    hostname === '[::1]' ||
+    hostname.endsWith('.test') ||
+    hostname.endsWith('.local')
+  );
+}
+
+function readFromLocalStorage() {
   try {
-    const response = await fetch('api.php');
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-    const data = await response.json();
-    memories = Array.isArray(data) ? data : [];
-    renderAll();
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
   } catch (error) {
-    console.error('Error koneksi ke api.php:', error);
-    memories = [];
-    renderAll();
-    showToast('Database belum terhubung — jalankan lewat server PHP.', true);
+    console.error('Gagal membaca localStorage:', error);
+    return [];
   }
 }
 
-async function persistMemoriesToServer(nextMemories) {
-  const response = await fetch('api.php', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(nextMemories)
-  });
+function writeToLocalStorage(nextMemories) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(nextMemories));
+}
 
-  if (!response.ok) {
-    throw new Error(`HTTP ${response.status}`);
+function updateStorageModeInfo() {
+  const infoEl = document.getElementById('storageModeInfo');
+  if (!infoEl) return;
+
+  if (storageMode === 'php') {
+    infoEl.innerHTML = 'Seluruh catatan syukurmu disimpan secara lokal ke file <code class="font-mono text-mono-sm bg-light-surface-container px-1.5 py-0.5 rounded-sm text-deep-warm-brown">database.json</code> melalui server PHP lokal.';
+  } else {
+    infoEl.innerHTML = 'Seluruh catatan syukurmu disimpan secara privat di browser perangkat ini (<code class="font-mono text-mono-sm bg-light-surface-container px-1.5 py-0.5 rounded-sm text-deep-warm-brown">localStorage</code>). Pengunjung lain tidak dapat melihat catatanmu.';
+  }
+}
+
+async function loadMemories() {
+  if (isLocalDevHost()) {
+    try {
+      const response = await fetch('api.php', { cache: 'no-store' });
+      const contentType = response.headers.get('content-type') || '';
+      if (response.ok && contentType.includes('application/json')) {
+        const data = await response.json();
+        if (Array.isArray(data)) {
+          storageMode = 'php';
+          memories = data;
+          updateStorageModeInfo();
+          renderAll();
+          return;
+        }
+      }
+    } catch (error) {
+      // Fall back cleanly to localStorage when PHP server is not running
+    }
   }
 
-  const result = await response.json();
-  if (result.status !== 'success') {
-    throw new Error(result.message || 'Gagal menyimpan data');
+  storageMode = 'local';
+  memories = readFromLocalStorage();
+  updateStorageModeInfo();
+  renderAll();
+}
+
+async function persistMemories(nextMemories) {
+  if (storageMode === 'php') {
+    const response = await fetch('api.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(nextMemories)
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const result = await response.json();
+    if (result.status !== 'success') {
+      throw new Error(result.message || 'Gagal menyimpan data');
+    }
+    return;
   }
+
+  writeToLocalStorage(nextMemories);
 }
 
 /**
@@ -351,7 +407,7 @@ async function saveNotesToJar() {
   btn.innerHTML = `<span class="material-symbols-outlined text-title-lg animate-spin" aria-hidden="true">progress_activity</span><span>Menyimpan...</span>`;
 
   try {
-    await persistMemoriesToServer(nextMemories);
+    await persistMemories(nextMemories);
     memories = nextMemories;
 
     resetComposerRows();
@@ -364,7 +420,7 @@ async function saveNotesToJar() {
     );
   } catch (error) {
     console.error('Gagal menyimpan:', error);
-    showToast('Gagal menyimpan. Pastikan server PHP sedang berjalan.', true);
+    showToast('Gagal menyimpan catatan. Coba lagi.', true);
   } finally {
     isSaving = false;
     btn.innerHTML = originalHtml;
@@ -554,13 +610,13 @@ async function handleDeleteArchiveItem(btn, entryId, wishIndex) {
   }
 
   try {
-    await persistMemoriesToServer(nextMemories);
+    await persistMemories(nextMemories);
     memories = nextMemories;
     renderAll();
     showToast('Catatan dihapus dari toples');
   } catch (error) {
     console.error('Gagal menghapus:', error);
-    showToast('Gagal menghapus catatan dari server.', true);
+    showToast('Gagal menghapus catatan.', true);
   }
 }
 
@@ -657,7 +713,7 @@ async function clearAllMemories() {
   }
 
   try {
-    await persistMemoriesToServer([]);
+    await persistMemories([]);
     memories = [];
     lastPickedUid = null;
     renderAll();
@@ -665,7 +721,7 @@ async function clearAllMemories() {
     showToast('Toples dikosongkan — siap untuk kenangan baru');
   } catch (error) {
     console.error('Gagal mengosongkan:', error);
-    showToast('Gagal mengosongkan database di server.', true);
+    showToast('Gagal mengosongkan catatan.', true);
   }
 }
 
@@ -681,6 +737,78 @@ function exportMemoriesJson() {
   a.remove();
   URL.revokeObjectURL(url);
   showToast('Backup JSON berhasil diunduh');
+}
+
+function triggerImportJson() {
+  const input = document.getElementById('importJsonInput');
+  if (input) {
+    input.value = '';
+    input.click();
+  }
+}
+
+function normalizeImportedMemories(raw) {
+  if (!Array.isArray(raw)) return null;
+
+  const normalized = [];
+  raw.forEach((item, idx) => {
+    if (!item || typeof item !== 'object') return;
+
+    const parsedDate = item.date ? new Date(item.date) : new Date();
+    const validIso = Number.isNaN(parsedDate.getTime())
+      ? new Date().toISOString()
+      : parsedDate.toISOString();
+
+    if (Array.isArray(item.wishes)) {
+      const cleanWishes = item.wishes
+        .filter(w => typeof w === 'string' && w.trim().length > 0)
+        .map(w => w.trim());
+      if (cleanWishes.length > 0) {
+        normalized.push({
+          id: String(item.id || `${Date.now()}_${idx}`),
+          date: validIso,
+          wishes: cleanWishes
+        });
+      }
+    } else if (typeof item.text === 'string' && item.text.trim().length > 0) {
+      normalized.push({
+        id: String(item.id || `${Date.now()}_${idx}`),
+        date: validIso,
+        wishes: [item.text.trim()]
+      });
+    }
+  });
+
+  return normalized;
+}
+
+async function handleImportFile(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+
+  try {
+    const text = await file.text();
+    const parsed = JSON.parse(text);
+    const normalized = normalizeImportedMemories(parsed);
+
+    if (!normalized) {
+      throw new Error('Format JSON tidak dikenali');
+    }
+
+    await persistMemories(normalized);
+    memories = normalized;
+    lastPickedUid = null;
+    renderAll();
+    closeSettingsModal();
+
+    const total = getFlattenedMemories().length;
+    showToast(`Berhasil mengimpor ${total} kenangan ke toples`);
+  } catch (error) {
+    console.error('Gagal mengimpor backup:', error);
+    showToast('File backup tidak valid. Pilih file JSON hasil ekspor Savoria.', true);
+  } finally {
+    event.target.value = '';
+  }
 }
 
 function scrollToSection(id) {

@@ -20,7 +20,7 @@ if (!file_exists($db_file)) {
 // Menangani request GET (mengambil data dari toples)
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $data = file_get_contents($db_file);
-    echo $data;
+    echo trim($data) === '' ? '[]' : $data;
     exit;
 }
 
